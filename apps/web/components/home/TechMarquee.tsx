@@ -50,7 +50,10 @@ export function TechMarquee() {
     "linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent)";
   return (
     <section aria-label="Topics you will learn" className="overflow-hidden pb-[52px] pt-[84px]">
-      <div className="group overflow-hidden" style={{ maskImage: mask, WebkitMaskImage: mask }}>
+      <div
+        className="group mx-auto max-w-5xl overflow-hidden"
+        style={{ maskImage: mask, WebkitMaskImage: mask }}
+      >
         {/* the list twice, second copy aria-hidden, so the loop is seamless at -50% */}
         <div className="animate-marquee flex w-max group-hover:[animation-play-state:paused] motion-reduce:animate-none">
           <Row />
