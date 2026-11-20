@@ -122,7 +122,7 @@ export default async function HomePage({ searchParams }: Props) {
             <div
               className={`grid gap-6 sm:grid-cols-2 ${courses.length > 2 ? "lg:grid-cols-3" : ""}`}
             >
-              {courses.map((course, i) => (
+              {courses.map((course) => (
                 <CourseCard
                   key={course.id}
                   slug={course.slug}
@@ -132,7 +132,6 @@ export default async function HomePage({ searchParams }: Props) {
                   price={course.price}
                   purchased={purchasedIds.has(course.id)}
                   isAdmin={isAdmin}
-                  accentIndex={i}
                 />
               ))}
             </div>
