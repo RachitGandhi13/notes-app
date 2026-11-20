@@ -7,6 +7,7 @@ import { getPendingComments } from "@/lib/community";
 import { getAllCoursesForAdmin } from "@/lib/actions";
 import { getInternshipApplications, getInternshipTracks } from "@/lib/internship-actions";
 import { getAllBundlesForAdmin } from "@/lib/track-actions";
+import { getAllTestimonialsForAdmin } from "@/lib/testimonial-actions";
 import { ModerationPanel } from "./ModerationPanel";
 import { CourseManager } from "./CourseManager";
 import { AdminPanel } from "./AdminPanel";
@@ -16,6 +17,7 @@ import { InternshipApplicationsList } from "@/components/admin/InternshipApplica
 import { InternshipTrackManager } from "@/components/admin/InternshipTrackManager";
 import { GrantAccessModal } from "@/components/admin/GrantAccessModal";
 import { ComboBundleManager } from "@/components/admin/ComboBundleManager";
+import { TestimonialManager } from "@/components/admin/TestimonialManager";
 
 // Rendered per request (same reasoning as app/notes/page.tsx) — requireAdmin() already
 // forces this dynamically, but this makes it explicit. Admin needs to see every
@@ -29,31 +31,40 @@ export default async function AdminPage() {
     redirect("/auth");
   }
 
-  const [pending, courses, notesTracks, applications, internshipTracks, bundles, enrolledStudents] =
-    await Promise.all([
-      getPendingComments(),
-      getAllCoursesForAdmin(),
-      prisma.track.findMany({
-        // Excludes tracks auto-mirrored from a course — those are managed from
-        // the Courses list above, not this standalone-track list.
-        where: { courseId: null },
-        select: {
-          id: true,
-          title: true,
-          description: true,
-          image: true,
-          inSearch: true,
-          hidden: true,
-        },
-        orderBy: { createdAt: "desc" },
-      }),
-      getInternshipApplications(),
-      getInternshipTracks(),
-      getAllBundlesForAdmin(),
-      // Distinct students with at least one course (bought or manually granted) —
-      // the same definition EnrolledStudentsTable uses per-course, just unscoped.
-      prisma.userPurchases.findMany({ select: { userId: true }, distinct: ["userId"] }),
-    ]);
+  const [
+    pending,
+    courses,
+    notesTracks,
+    applications,
+    internshipTracks,
+    bundles,
+    enrolledStudents,
+    testimonials,
+  ] = await Promise.all([
+    getPendingComments(),
+    getAllCoursesForAdmin(),
+    prisma.track.findMany({
+      // Excludes tracks auto-mirrored from a course — those are managed from
+      // the Courses list above, not this standalone-track list.
+      where: { courseId: null },
+      select: {
+        id: true,
+        title: true,
+        description: true,
+        image: true,
+        inSearch: true,
+        hidden: true,
+      },
+      orderBy: { createdAt: "desc" },
+    }),
+    getInternshipApplications(),
+    getInternshipTracks(),
+    getAllBundlesForAdmin(),
+    // Distinct students with at least one course (bought or manually granted) —
+    // the same definition EnrolledStudentsTable uses per-course, just unscoped.
+    prisma.userPurchases.findMany({ select: { userId: true }, distinct: ["userId"] }),
+    getAllTestimonialsForAdmin(),
+  ]);
 
   // "Pending" mirrors InternshipApplicationsList's own badge rule (no startDate yet).
   const pendingApplicationsCount = applications.filter((app) => !app.startDate).length;
@@ -109,6 +120,7 @@ export default async function AdminPage() {
           <TabsTrigger value="comments">
             Comments {pending.length > 0 && `(${pending.length})`}
           </TabsTrigger>
+          <TabsTrigger value="testimonials">Testimonials</TabsTrigger>
         </TabsList>
 
         <TabsContent value="courses" className="space-y-6 pt-6">
@@ -211,6 +223,10 @@ export default async function AdminPage() {
 
         <TabsContent value="comments" className="pt-6">
           <ModerationPanel initialComments={pending} />
+        </TabsContent>
+
+        <TabsContent value="testimonials" className="pt-6">
+          <TestimonialManager testimonials={testimonials} />
         </TabsContent>
       </Tabs>
     </div>

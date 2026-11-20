@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getCourses, getUserPurchases } from "@/lib/actions";
 import { getActiveBundles } from "@/lib/track-actions";
 import { getActiveInternshipTracks } from "@/lib/internship-actions";
+import { getActiveTestimonials } from "@/lib/testimonials";
 import { CourseCard } from "@/components/CourseCard";
 import { GalleryGrid } from "@/components/gallery/gallery-grid";
 import { Reveal } from "@/components/Reveal";
@@ -14,6 +15,7 @@ import { FeatureGrid } from "@/components/home/FeatureGrid";
 import { FeaturedCourse } from "@/components/home/FeaturedCourse";
 import { InternshipTeaser } from "@/components/home/InternshipTeaser";
 import { JoinBanner } from "@/components/home/JoinBanner";
+import { StudentVoices } from "@/components/home/StudentVoices";
 import { TechMarquee } from "@/components/home/TechMarquee";
 
 // Rendered per request (same reasoning as app/notes/page.tsx) — getSession() already
@@ -28,12 +30,14 @@ interface Props {
 
 export default async function HomePage({ searchParams }: Props) {
   const query = searchParams.q?.trim();
-  const [courses, session, bundles, internshipTracks] = await Promise.all([
+  const [courses, session, bundles, internshipTracks, testimonials] = await Promise.all([
     getCourses(query),
     getSession(),
     getActiveBundles(),
     getActiveInternshipTracks(),
+    getActiveTestimonials(),
   ]);
+  const featuredTestimonials = testimonials.slice(0, 6);
   const isAdmin = !!session?.user?.admin;
 
   // Collect purchased course IDs for the current user
@@ -138,6 +142,12 @@ export default async function HomePage({ searchParams }: Props) {
           )}
         </section>
       </Reveal>
+
+      {!query && featuredTestimonials.length > 0 && (
+        <Reveal>
+          <StudentVoices testimonials={featuredTestimonials} />
+        </Reveal>
+      )}
 
       {!query && (
         <Reveal>

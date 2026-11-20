@@ -583,3 +583,29 @@ enum PostType {
   BOUNTY
   PROJECT
 }
+
+// ─── Testimonials ───────────────────────────────────────────────────────────
+
+enum TestimonialType {
+  TEXT
+  VIDEO
+}
+
+// Admin-managed, public-facing. bunnyLibraryId is optional — when absent, the
+// NEXT_PUBLIC_BUNNY_TESTIMONIALS_LIBRARY_ID env var is used instead.
+model Testimonial {
+  id             String          @id @default(uuid())
+  type           TestimonialType
+  studentName    String
+  role           String?
+  quote          String?
+  bunnyVideoId   String?
+  bunnyLibraryId String?
+  photoUrl       String?
+  rating         Int?
+  featured       Boolean         @default(false)
+  published      Boolean         @default(false)
+  sortOrder      Int             @default(0)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+}

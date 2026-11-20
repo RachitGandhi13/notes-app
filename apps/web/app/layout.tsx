@@ -134,6 +134,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 { label: "Courses", href: "/#browse" },
                 { label: "Notes", href: "/notes" },
                 { label: "Internships", href: "/internships", glow: true },
+                { label: "Testimonials", href: "/testimonials" },
               ]}
               search={<CourseSearchBar compact />}
             />
@@ -159,6 +160,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     { label: "Home", href: "/" },
                     { label: "Browse courses", href: "/#browse" },
                     { label: "Notes", href: "/notes" },
+                    { label: "Testimonials", href: "/testimonials" },
                   ],
                 },
                 {
