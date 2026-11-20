@@ -37,7 +37,7 @@ export function InternshipTeaser({ tracks }: { tracks: Track[] }) {
             <Link href="/internships#apply">Apply Now</Link>
           </AscendButton>
           <p className="text-muted-foreground mt-4 text-sm">
-            {tracks.length} tracks &middot; 4 to 8 weeks
+            {tracks.length} tracks &middot; 12 to 16 weeks
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export function InternshipTeaser({ tracks }: { tracks: Track[] }) {
           {/* Roadmap */}
           <div className="mt-16">
             <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-              Your 4-week <span className="serif-accent">roadmap</span>
+              Your 12–16 week <span className="serif-accent">roadmap</span>
             </h3>
             <div className="relative mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               <div

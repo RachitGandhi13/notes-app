@@ -36,7 +36,7 @@ export interface TrackCurriculum {
 
 export const TRACK_CURRICULUM: Record<string, TrackCurriculum> = {
   "AWS Cloud Engineering Internship": {
-    duration: "4 weeks (1 month)",
+    duration: "12–16 weeks",
     eligibility:
       "BE/BTech, BCA, MCA, BSc, MSc, diploma students, fresh graduates, and aspiring cloud engineers",
     methodology: "Instructor-led sessions, guided labs, assignments, and project work",
@@ -207,7 +207,7 @@ export const TRACK_CURRICULUM: Record<string, TrackCurriculum> = {
   },
 
   "DevOps & Automation Internship": {
-    duration: "4 weeks (1 month)",
+    duration: "12–16 weeks",
     eligibility: "BE/BTech, BCA, MCA, BSc, MSc, diploma students, and fresh graduates",
     methodology:
       "Instructor-led sessions, guided labs, assignments, CI/CD implementation, and project work",
@@ -406,7 +406,7 @@ export const TRACK_CURRICULUM: Record<string, TrackCurriculum> = {
   },
 
   "AI & Cloud Application Development Internship": {
-    duration: "4 weeks (1 month)",
+    duration: "12–16 weeks",
     eligibility:
       "BE/BTech, BCA, MCA, BSc, MSc, diploma students, fresh graduates, and aspiring AI/cloud developers",
     methodology:
@@ -605,7 +605,7 @@ export const TRACK_CURRICULUM: Record<string, TrackCurriculum> = {
   },
 
   "Integrated AWS, DevOps & AI Bootcamp Internship": {
-    duration: "8 weeks (2 months)",
+    duration: "12–16 weeks",
     eligibility:
       "BE/BTech, BCA, MCA, BSc, MSc, diploma students, fresh graduates, and aspiring IT professionals",
     methodology:
@@ -823,7 +823,7 @@ export const TRACK_CURRICULUM: Record<string, TrackCurriculum> = {
   },
 
   "Big Data Engineering Internship": {
-    duration: "4 weeks",
+    duration: "12–16 weeks",
     eligibility: "Engineering students, graduates, freshers, and aspiring data professionals",
     methodology: "40–48 hours of guided learning and hands-on practice",
     prerequisites:
@@ -1004,7 +1004,7 @@ export const TRACK_CURRICULUM: Record<string, TrackCurriculum> = {
   },
 
   "Power BI & Business Intelligence Internship": {
-    duration: "4 weeks (1 month)",
+    duration: "12–16 weeks",
     eligibility:
       "BE/BTech, BCA, MCA, BSc, MSc, BCom, BBA, diploma students, fresh graduates, and aspiring data analysts",
     methodology:

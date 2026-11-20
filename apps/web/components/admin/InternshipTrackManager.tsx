@@ -201,7 +201,7 @@ export function InternshipTrackManager({
             </div>
             <div className="space-y-1">
               <label htmlFor="it-duration" className="text-sm font-medium">
-                Duration (advertised, e.g. &quot;6-8 weeks&quot;)
+                Duration (advertised, e.g. &quot;12–16 weeks&quot;)
               </label>
               <input
                 id="it-duration"

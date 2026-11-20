@@ -49,13 +49,16 @@ export default async function InternshipsPage() {
       </div>
 
       <InternshipTrackPicker tracks={tracks}>
-        {/* 4-week roadmap */}
+        {/* 12–16 week roadmap */}
         <Reveal>
-          <div className="space-y-6">
+          <div className="space-y-2">
             <h2 className="text-center text-2xl font-extrabold tracking-tight sm:text-3xl">
-              Your 4-week roadmap
+              Your 12–16 week roadmap
             </h2>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <p className="text-muted-foreground text-center text-sm">
+              Track length varies between 12 and 16 weeks depending on the programme.
+            </p>
+            <div className="grid gap-6 pt-4 sm:grid-cols-2 lg:grid-cols-4">
               {INTERNSHIP_ROADMAP.map((step, i) => (
                 <div key={step.week} className="bg-card relative space-y-2 rounded-2xl border p-5">
                   <span className="bg-primary text-primary-foreground absolute -top-3 left-5 flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold">
@@ -118,7 +121,7 @@ export default async function InternshipsPage() {
               <ClipboardCheck className="text-primary-ink h-6 w-6" />
               <h3 className="text-lg font-bold">Project assessment</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                In Week 4, your mentor reviews your mini-project against the track&apos;s rubric and
+                In Weeks 13–16, your mentor reviews your project against the track&apos;s rubric and
                 you present it live. Feedback covers both what you built and the decisions behind
                 it.
               </p>
@@ -127,8 +130,8 @@ export default async function InternshipsPage() {
               <Award className="text-primary-ink h-6 w-6" />
               <h3 className="text-lg font-bold">Certificate eligibility</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                Complete all 4 weeks, submit your project, and pass the final review to receive the
-                CloudVidya Academy Internship Certificate.
+                Complete the full 12–16 week programme, submit your project, and pass the final
+                review to receive the CloudVidya Academy Internship Certificate.
               </p>
             </div>
           </div>

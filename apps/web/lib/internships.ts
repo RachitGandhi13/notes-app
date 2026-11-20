@@ -20,25 +20,25 @@ export interface RoadmapWeek {
 
 export const INTERNSHIP_ROADMAP: RoadmapWeek[] = [
   {
-    week: "Week 1",
+    week: "Weeks 1–3",
     title: "Foundations & Environment Setup",
-    description:
-      "Concepts, tool installation, Git workflows, Linux basics, cloud fundamentals, IAM & secure lab access.",
+    description: "Concepts, tools, Git, Linux, cloud fundamentals, IAM & secure lab access.",
   },
   {
-    week: "Week 2",
+    week: "Weeks 4–7",
     title: "Core Technology Labs",
-    description: "Hands-on AWS/DevOps/AI tools, configuration & troubleshooting.",
+    description: "Hands-on AWS/DevOps/AI tools, configuration, troubleshooting & assessments.",
   },
   {
-    week: "Week 3",
-    title: "Real-World Mini-Project",
-    description: "Build and test a solution, write documentation, manage work in Git.",
+    week: "Weeks 8–12",
+    title: "Real-World Project",
+    description: "Build, test and document a project, manage it in Git with mentor reviews.",
   },
   {
-    week: "Week 4",
+    week: "Weeks 13–16",
     title: "Deployment, Evaluation & Career Readiness",
-    description: "Project completion, demo, assessment, resume guidance, certificate eligibility.",
+    description:
+      "Deployment, demo, assessment, resume and interview prep, certificate eligibility.",
   },
 ];
 

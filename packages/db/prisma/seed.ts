@@ -155,7 +155,7 @@ async function main() {
     {
       id: "seed-internship-aws",
       title: "AWS Cloud Engineering Internship",
-      duration: "4 Weeks",
+      duration: "12–16 weeks",
       description:
         "Learn cloud fundamentals, IAM, VPC, EC2, S3, Lambda, databases, monitoring, security, and deploying applications on AWS.",
       courseSlugs: ["aws-solutions"],
@@ -163,7 +163,7 @@ async function main() {
     {
       id: "seed-internship-devops",
       title: "DevOps & Automation Internship",
-      duration: "4 Weeks",
+      duration: "12–16 weeks",
       description:
         "Learn Git, CodeCommit/GitHub, Linux, Jenkins, Docker, Terraform, CI/CD pipelines, containers, and automated deployments.",
       courseSlugs: ["devops"],
@@ -171,7 +171,7 @@ async function main() {
     {
       id: "seed-internship-ai",
       title: "AI & Cloud Application Development Internship",
-      duration: "4 Weeks",
+      duration: "12–16 weeks",
       description:
         "Learn Python-based automation, generative AI fundamentals, API integration, AI-powered applications, and cloud deployment.",
       courseSlugs: ["dsa-python", "aws-solutions"],
@@ -179,7 +179,7 @@ async function main() {
     {
       id: "seed-internship-bootcamp",
       title: "Integrated AWS, DevOps & AI Bootcamp Internship",
-      duration: "6-8 weeks",
+      duration: "12–16 weeks",
       description:
         "An integrated learning journey covering cloud infrastructure, automation, application deployment, CI/CD, and AI-enabled cloud projects.",
       courseSlugs: [] as string[],
@@ -187,7 +187,7 @@ async function main() {
     {
       id: "seed-internship-bigdata",
       title: "Big Data Engineering Internship",
-      duration: "4 Weeks",
+      duration: "12–16 weeks",
       description:
         "Learn to collect, process, transform, store, and analyze large volumes of data using Python, SQL, Apache Spark, data pipelines, and cloud-based data engineering services.",
       courseSlugs: [] as string[],
@@ -195,7 +195,7 @@ async function main() {
     {
       id: "seed-internship-powerbi",
       title: "Power BI & Business Intelligence Internship",
-      duration: "4 Weeks",
+      duration: "12–16 weeks",
       description:
         "Learn to transform raw data into business insights using Microsoft Power BI, Excel, SQL, data modeling, and interactive dashboards.",
       courseSlugs: [] as string[],
