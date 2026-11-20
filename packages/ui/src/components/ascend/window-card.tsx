@@ -1,19 +1,28 @@
 import { cn } from "../../lib/utils";
 
-/** The chrome-bar + white window body. aria-hidden — it's a visual mockup, not real UI. */
+/** The chrome-bar + window body. aria-hidden — it's a visual mockup, not real UI. */
 export function WindowChrome({ children }: { children: React.ReactNode }) {
   return (
     <div
       aria-hidden="true"
-      className="overflow-hidden rounded-[14px] border border-[#E4E4E7] bg-white shadow-[0_20px_40px_-20px_rgb(0_0_0_/_0.6)]"
+      className="relative overflow-hidden rounded-[14px] border border-[#E4E4E7] bg-gradient-to-b from-white to-[#FAFAFB] shadow-[0_20px_40px_-20px_rgb(0_0_0_/_0.6),inset_0_1px_0_rgb(255_255_255_/_0.8)] dark:border-white/[0.07] dark:bg-gradient-to-b dark:from-[#14161B] dark:to-[#0B0D12] dark:shadow-[0_20px_40px_-20px_rgb(0_0_0_/_0.8),inset_0_1px_0_rgb(255_255_255_/_0.06)]"
     >
-      <div className="flex h-9 items-center justify-between border-b border-[#F4F4F5] px-3.5">
+      {/* Brand glow: a faint blue→cyan wash bleeding in from the top edge,
+          the one accent shared by every mockup's otherwise-neutral chrome. */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-16 opacity-0 dark:opacity-100"
+        style={{
+          backgroundImage:
+            "radial-gradient(60% 100% at 15% 0%, rgb(0 102 255 / 0.12), transparent 70%)",
+        }}
+      />
+      <div className="relative flex h-9 items-center justify-between border-b border-[#F4F4F5] px-3.5 dark:border-white/[0.06]">
         <div className="flex gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#F87171]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#FBBF24]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#34D399]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#F87171] dark:shadow-[0_0_6px_rgb(248_113_113_/_0.5)]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#FBBF24] dark:shadow-[0_0_6px_rgb(251_191_36_/_0.5)]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#34D399] dark:shadow-[0_0_6px_rgb(52_211_153_/_0.5)]" />
         </div>
-        <div className="flex items-center gap-2 text-[#A1A1AA]">
+        <div className="flex items-center gap-2 text-[#A1A1AA] dark:text-white/25">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor">
             <path
               d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.6 3.6A2 2 0 0 0 4.57 22h14.86a2 2 0 0 0 1.97-1.4L22 17"
@@ -34,7 +43,7 @@ export function WindowChrome({ children }: { children: React.ReactNode }) {
           </svg>
         </div>
       </div>
-      <div className="h-[200px] p-5 sm:h-64">{children}</div>
+      <div className="relative h-[200px] p-5 sm:h-64">{children}</div>
     </div>
   );
 }

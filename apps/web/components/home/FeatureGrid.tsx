@@ -6,25 +6,27 @@ import { HeroGrid, WindowCard } from "@repo/ui";
 
 function CodeMockup() {
   return (
-    <div className="flex h-full flex-col gap-2 bg-white p-4 font-mono text-[11px] leading-relaxed">
-      <div className="flex items-center gap-1.5 text-zinc-400">
-        <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
+    <div className="flex h-full flex-col gap-2 bg-gradient-to-b from-white to-zinc-50/60 p-4 font-mono text-[11px] leading-relaxed dark:from-[#111318] dark:to-[#0B0D12]">
+      <div className="flex items-center gap-1.5 text-zinc-400 dark:text-white/35">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#0066FF] shadow-[0_0_5px_rgb(0_102_255_/_0.5)] dark:bg-[#00F0FF] dark:shadow-[0_0_6px_rgb(0_240_255_/_0.7)]" />
         main.tf
       </div>
-      <div className="space-y-1 text-zinc-500">
+      <div className="space-y-1 text-zinc-500 dark:text-white/40">
         <p>
-          <span className="text-violet-600">resource</span>{" "}
-          <span className="text-emerald-600">&quot;aws_instance&quot;</span> &quot;app&quot; {"{"}
+          <span className="text-violet-600 dark:text-violet-400">resource</span>{" "}
+          <span className="text-emerald-600 dark:text-emerald-400">&quot;aws_instance&quot;</span>{" "}
+          &quot;app&quot; {"{"}
         </p>
         <p className="pl-3">
-          ami &nbsp;= <span className="text-amber-600">&quot;ami-0abc&quot;</span>
+          ami &nbsp;={" "}
+          <span className="text-amber-600 dark:text-amber-400">&quot;ami-0abc&quot;</span>
         </p>
         <p className="pl-3">
-          type = <span className="text-amber-600">&quot;t3.micro&quot;</span>
+          type = <span className="text-amber-600 dark:text-amber-400">&quot;t3.micro&quot;</span>
         </p>
         <p>{"}"}</p>
       </div>
-      <div className="mt-auto flex items-center gap-1.5 rounded-md bg-emerald-50 px-2 py-1.5 text-emerald-700">
+      <div className="mt-auto flex items-center gap-1.5 rounded-md bg-emerald-50 px-2 py-1.5 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-400 dark:ring-1 dark:ring-inset dark:ring-emerald-400/20">
         <CheckCircle2 className="h-3 w-3 shrink-0" />
         Apply complete: 3 resources
       </div>
@@ -34,13 +36,13 @@ function CodeMockup() {
 
 function VideoMockup() {
   return (
-    <div className="relative flex h-full items-center justify-center bg-gradient-to-br from-zinc-800 to-zinc-950">
-      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-zinc-900 shadow-lg">
+    <div className="relative flex h-full items-center justify-center bg-gradient-to-br from-zinc-800 to-zinc-950 ring-1 ring-inset ring-white/[0.06]">
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-zinc-900 shadow-[0_0_0_1px_rgb(255_255_255_/_0.4),0_0_24px_rgb(0_240_255_/_0.35)]">
         <Play className="ml-0.5 h-5 w-5 fill-current" />
       </span>
       <div className="absolute inset-x-3 bottom-3 space-y-1.5">
         <div className="h-1 w-full overflow-hidden rounded-full bg-white/15">
-          <div className="h-full w-2/3 rounded-full bg-blue-500" />
+          <div className="h-full w-2/3 rounded-full bg-gradient-to-r from-[#0066FF] to-[#00F0FF]" />
         </div>
         <div className="flex items-center justify-between text-[10px] text-zinc-400">
           <span>Module 3 · VPC Networking</span>
@@ -53,17 +55,17 @@ function VideoMockup() {
 
 function NotesMockup() {
   return (
-    <div className="grid h-full grid-cols-2 gap-3 bg-white p-4">
-      <div className="flex flex-col justify-center gap-1.5 rounded-lg border border-blue-100 bg-blue-50 p-2.5">
-        <div className="h-2 w-3/4 rounded bg-blue-300" />
-        <div className="h-10 w-full rounded bg-blue-200/70" />
-        <div className="h-1.5 w-1/2 rounded bg-blue-300/80" />
+    <div className="grid h-full grid-cols-2 gap-3 bg-gradient-to-b from-white to-zinc-50/60 p-4 dark:from-[#111318] dark:to-[#0B0D12]">
+      <div className="flex flex-col justify-center gap-1.5 rounded-lg border border-blue-100 bg-blue-50 p-2.5 shadow-[inset_0_1px_0_rgb(255_255_255_/_0.6)] dark:border-[#0066FF]/25 dark:bg-[#0066FF]/[0.08] dark:shadow-[inset_0_1px_0_rgb(255_255_255_/_0.04)]">
+        <div className="h-2 w-3/4 rounded bg-blue-300 dark:bg-[#4D94FF]" />
+        <div className="h-10 w-full rounded bg-blue-200/70 dark:bg-[#0066FF]/15" />
+        <div className="h-1.5 w-1/2 rounded bg-blue-300/80 dark:bg-[#4D94FF]/70" />
       </div>
       <div className="flex flex-col justify-center gap-2">
-        <div className="h-1.5 w-full rounded bg-zinc-200" />
-        <div className="h-1.5 w-5/6 rounded bg-zinc-200" />
-        <div className="h-1.5 w-full rounded bg-zinc-200" />
-        <div className="h-1.5 w-2/3 rounded bg-zinc-200" />
+        <div className="h-1.5 w-full rounded bg-zinc-200 dark:bg-white/10" />
+        <div className="h-1.5 w-5/6 rounded bg-zinc-200 dark:bg-white/10" />
+        <div className="h-1.5 w-full rounded bg-zinc-200 dark:bg-white/10" />
+        <div className="h-1.5 w-2/3 rounded bg-zinc-200 dark:bg-white/10" />
       </div>
     </div>
   );
@@ -71,23 +73,25 @@ function NotesMockup() {
 
 function QuizMockup() {
   return (
-    <div className="flex h-full flex-col gap-2 bg-white p-4">
-      <div className="h-2 w-5/6 rounded bg-zinc-200" />
+    <div className="flex h-full flex-col gap-2 bg-gradient-to-b from-white to-zinc-50/60 p-4 dark:from-[#111318] dark:to-[#0B0D12]">
+      <div className="h-2 w-5/6 rounded bg-zinc-200 dark:bg-white/10" />
       <div className="mt-1 space-y-1.5">
-        <div className="flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1.5">
-          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
-          <div className="h-1.5 w-2/3 rounded bg-emerald-300" />
+        <div className="flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 dark:border-emerald-400/20 dark:bg-emerald-400/[0.08]">
+          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+          <div className="h-1.5 w-2/3 rounded bg-emerald-300 dark:bg-emerald-400/60" />
         </div>
-        <div className="flex items-center gap-2 rounded-md border border-zinc-200 px-2.5 py-1.5">
-          <Circle className="h-3.5 w-3.5 shrink-0 text-zinc-300" />
-          <div className="h-1.5 w-1/2 rounded bg-zinc-200" />
+        <div className="flex items-center gap-2 rounded-md border border-zinc-200 px-2.5 py-1.5 dark:border-white/[0.08]">
+          <Circle className="h-3.5 w-3.5 shrink-0 text-zinc-300 dark:text-white/20" />
+          <div className="h-1.5 w-1/2 rounded bg-zinc-200 dark:bg-white/10" />
         </div>
-        <div className="flex items-center gap-2 rounded-md border border-red-200 bg-red-50 px-2.5 py-1.5">
-          <XCircle className="h-3.5 w-3.5 shrink-0 text-red-400" />
-          <div className="h-1.5 w-3/5 rounded bg-red-200" />
+        <div className="flex items-center gap-2 rounded-md border border-red-200 bg-red-50 px-2.5 py-1.5 dark:border-red-400/20 dark:bg-red-400/[0.08]">
+          <XCircle className="h-3.5 w-3.5 shrink-0 text-red-400 dark:text-red-400" />
+          <div className="h-1.5 w-3/5 rounded bg-red-200 dark:bg-red-400/40" />
         </div>
       </div>
-      <span className="mt-auto text-[10px] font-medium text-zinc-400">Score: 2/2 correct</span>
+      <span className="mt-auto text-[10px] font-medium text-zinc-400 dark:text-white/35">
+        Score: 2/2 correct
+      </span>
     </div>
   );
 }
@@ -95,26 +99,26 @@ function QuizMockup() {
 function ProgressMockup() {
   const lessons = ["EC2 & Networking", "S3 & Storage", "IAM & Security"];
   return (
-    <div className="flex h-full flex-col justify-between bg-white p-4">
+    <div className="flex h-full flex-col justify-between bg-gradient-to-b from-white to-zinc-50/60 p-4 dark:from-[#111318] dark:to-[#0B0D12]">
       <div className="space-y-2">
         {lessons.map((lesson, i) => (
           <div key={lesson} className="flex items-center gap-2">
             {i < 2 ? (
-              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
             ) : (
-              <Circle className="h-3.5 w-3.5 shrink-0 text-zinc-300" />
+              <Circle className="h-3.5 w-3.5 shrink-0 text-zinc-300 dark:text-white/20" />
             )}
-            <span className="text-[11px] text-zinc-600">{lesson}</span>
+            <span className="text-[11px] text-zinc-600 dark:text-white/50">{lesson}</span>
           </div>
         ))}
       </div>
       <div className="space-y-1">
-        <div className="flex items-center justify-between text-[10px] text-zinc-400">
+        <div className="flex items-center justify-between text-[10px] text-zinc-400 dark:text-white/35">
           <span>Course progress</span>
-          <span className="font-semibold text-blue-600">73%</span>
+          <span className="font-semibold text-blue-600 dark:text-[#00F0FF]">73%</span>
         </div>
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-100">
-          <div className="h-full w-[73%] rounded-full bg-blue-500" />
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-white/10">
+          <div className="h-full w-[73%] rounded-full bg-gradient-to-r from-[#0066FF] to-[#00B8E0] shadow-[0_0_5px_rgb(0_102_255_/_0.35)] dark:to-[#00F0FF] dark:shadow-[0_0_8px_rgb(0_240_255_/_0.5)]" />
         </div>
       </div>
     </div>
@@ -123,18 +127,18 @@ function ProgressMockup() {
 
 function ChatMockup() {
   return (
-    <div className="flex h-full flex-col justify-end gap-2 bg-white p-4">
+    <div className="flex h-full flex-col justify-end gap-2 bg-gradient-to-b from-white to-zinc-50/60 p-4 dark:from-[#111318] dark:to-[#0B0D12]">
       <div className="flex items-start gap-2">
         <span className="h-6 w-6 shrink-0 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-400" />
-        <div className="rounded-xl rounded-tl-sm bg-zinc-100 px-2.5 py-1.5 text-[11px] text-zinc-700">
+        <div className="rounded-xl rounded-tl-sm bg-zinc-100 px-2.5 py-1.5 text-[11px] text-zinc-700 dark:bg-white/[0.06] dark:text-white/60">
           Why is the subnet unreachable?
         </div>
       </div>
       <div className="flex items-start justify-end gap-2">
-        <div className="rounded-xl rounded-tr-sm bg-blue-500 px-2.5 py-1.5 text-[11px] text-white">
+        <div className="rounded-xl rounded-tr-sm bg-gradient-to-br from-[#0066FF] to-[#0052CC] px-2.5 py-1.5 text-[11px] text-white shadow-[0_4px_12px_rgb(0_102_255_/_0.25)] dark:to-[#00A8E0] dark:shadow-[0_0_16px_rgb(0_102_255_/_0.35)]">
           Check the route table&apos;s NAT Gateway
         </div>
-        <span className="h-6 w-6 shrink-0 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400" />
+        <span className="h-6 w-6 shrink-0 rounded-full bg-gradient-to-br from-[#0066FF] to-[#00F0FF]" />
       </div>
     </div>
   );
