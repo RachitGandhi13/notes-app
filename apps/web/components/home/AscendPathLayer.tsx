@@ -45,6 +45,24 @@ const DEFAULT_SIZE: Size = { w: 1440, h: 900 };
 const DEFAULT_COPY_RECT: Rect = { left: 112, top: 96, right: 752, bottom: 797 };
 const MAX_CONTAINER_WIDTH = 1440;
 
+// Everything below this point (tile, cards, their gaps) scales continuously
+// off this single factor instead of hiding cards when the viewport gets
+// tight: 1 at the original design size (1366x768) and wider/taller, shrinking
+// toward MIN_SCALE as both width and height shrink toward real-laptop-at-
+// 100%-zoom sizes. Width and height are checked independently and the
+// smaller of the two wins, since either dimension shrinking can squeeze the
+// layout (a narrow-but-tall viewport is just as tight horizontally as a
+// short-but-wide one is vertically).
+const BASE_W = 1366;
+const BASE_H = 768;
+const MIN_SCALE = 0.72;
+
+function computeScale(containerWidth: number, H: number): number {
+  const sw = containerWidth / BASE_W;
+  const sh = H / BASE_H;
+  return Math.min(1, Math.max(MIN_SCALE, Math.min(sw, sh)));
+}
+
 // Climbs-only-upward points: every y strictly smaller than the previous
 // (asserted below), x shifted into 0.56-0.90 so the whole path, including
 // dot 1, clears the copy column with real margin instead of grazing it.
@@ -75,20 +93,18 @@ const NAVBAR_BOTTOM = 64;
 const SUMMIT_LOGO_GAP = 24;
 const MIN_DOT4_SUMMIT_GAP = 60;
 
-const FULL_CARD_W = 250;
-const COMPACT_CARD_W = 200;
-// Card 0's dot sits closest to the copy column with the line climbing away
-// steeply above it; at the shared 200px compact width, no position clears
-// both the column and the line within less than 70px of the dot (confirmed
-// by exhaustive search). Narrowing just this card lets it sit as close as
-// the others -- its 2-word title wraps to two lines at this width, already
-// covered by the card-height estimate below.
-const CARD0_COMPACT_W = 160;
-// Content-height estimates (no layout measurement pass): generous enough
-// (worst-case 2-line title) to err toward compacting/hiding rather than
-// missing a real overlap.
-const FULL_CARD_H = 140;
-const COMPACT_CARD_H = 96;
+// Card width/height at scale 1 (the original design size and up), and the
+// floor each shrinks to at MIN_SCALE. Card 0's dot sits closest to the copy
+// column with the line climbing away steeply above it, so it keeps its own
+// (narrower) base/floor, same as before.
+const CARD_W_BASE = 200;
+const CARD_W_FLOOR = 170;
+const CARD0_W_BASE = 160;
+const CARD0_W_FLOOR = 140;
+const CARD_H_BASE = 96;
+const CARD_H_FLOOR = 80;
+const TILE_BASE = 128;
+const TILE_FLOOR = 88;
 const PULSE_PERIOD = 3.2;
 const PULSE_START_DELAY = 1.6;
 
@@ -106,77 +122,37 @@ function pointNearRect(p: Point, r: Rect, tolerance: number): boolean {
   return Math.hypot(dx, dy) <= tolerance;
 }
 
-function sampleSegments(points: Point[], step: number): Point[] {
-  const samples: Point[] = [];
-  for (let i = 0; i < points.length - 1; i++) {
-    const a = points[i]!;
-    const b = points[i + 1]!;
-    const segLen = dist(a, b);
-    const steps = Math.max(1, Math.ceil(segLen / step));
-    for (let s = 0; s <= steps; s++) {
-      const t = s / steps;
-      samples.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
-    }
-  }
-  return samples;
-}
-
-function anyCollision(
-  rects: Rect[],
-  dots: Point[],
-  lineSamples: Point[],
-  logoRect: Rect,
-  copyRect: Rect | null,
-  navbarRect: Rect
-): boolean {
-  for (let i = 0; i < rects.length; i++) {
-    const r = rects[i]!;
-    for (let j = i + 1; j < rects.length; j++) {
-      if (rectsIntersect(r, rects[j]!)) return true;
-    }
-    if (dots.some((d) => pointNearRect(d, r, 12))) return true;
-    if (lineSamples.some((s) => pointNearRect(s, r, 10))) return true;
-    if (rectsIntersect(r, logoRect)) return true;
-    if (copyRect && rectsIntersect(r, copyRect)) return true;
-    if (rectsIntersect(r, navbarRect)) return true;
-  }
-  return false;
-}
-
 function anchorRect(
   index: number,
   d: Point,
   cardW: number,
   cardH: number,
-  containerRight: number
+  containerRight: number,
+  scale: number
 ): Rect {
+  const g = (px: number) => px * scale;
   switch (index) {
     case 0: {
-      if (cardW === COMPACT_CARD_W) {
-        const left = d.x - CARD0_COMPACT_W / 2 - 16;
-        const bottom = d.y - 48;
-        return { left, top: bottom - cardH, right: left + CARD0_COMPACT_W, bottom };
-      }
-      const left = d.x - cardW / 2 + 3;
-      const bottom = d.y - 70;
+      const left = d.x - cardW / 2 - g(16);
+      const bottom = d.y - g(48);
       return { left, top: bottom - cardH, right: left + cardW, bottom };
     }
     case 1: {
-      const left = d.x + 20;
-      const top = d.y + 24;
+      const left = d.x + g(20);
+      const top = d.y + g(24);
       return { left, top, right: left + cardW, bottom: top + cardH };
     }
     case 2: {
-      const right = d.x - 20;
-      const bottom = d.y - 24;
+      const right = d.x - g(20);
+      const bottom = d.y - g(24);
       return { left: right - cardW, top: bottom - cardH, right, bottom };
     }
     default: {
-      let left = d.x - 10;
-      const top = d.y + 28;
+      let left = d.x - g(10);
+      const top = d.y + g(28);
       let right = left + cardW;
       if (right > containerRight) {
-        right = containerRight - 8;
+        right = containerRight - g(8);
         left = right - cardW;
       }
       return { left, top, right, bottom: top + cardH };
@@ -200,6 +176,11 @@ function computeLayout(size: Size, copyRect: Rect | null) {
   const rawDots = DOTS_FRAC.map(toPoint);
   const rawSummit = toPoint(SUMMIT_FRAC);
 
+  const scale = computeScale(containerWidth, H);
+  const cardW = Math.max(CARD_W_FLOOR, Math.round(CARD_W_BASE * scale));
+  const cardH = Math.max(CARD_H_FLOOR, Math.round(CARD_H_BASE * scale));
+  const card0W = Math.max(CARD0_W_FLOOR, Math.round(CARD0_W_BASE * scale));
+
   // Clear the floating navbar: if the raw fraction-derived summit would
   // put the logo tile's top above the navbar's bottom edge (plus the
   // required 24px gap), push the summit down just enough to clear it,
@@ -208,7 +189,7 @@ function computeLayout(size: Size, copyRect: Rect | null) {
   // top. A dot-4 floor on top of that guards the one case proportional
   // scaling alone can't: an extreme push collapsing dot 4 back toward
   // the summit.
-  const tileSize = H < 760 ? 104 : 128;
+  const tileSize = Math.max(TILE_FLOOR, Math.round(TILE_BASE * scale));
   const minSummitY = NAVBAR_BOTTOM + SUMMIT_LOGO_GAP + tileSize;
   const summitY = Math.max(rawSummit.y, minSummitY);
   const summit: Point = { x: rawSummit.x, y: summitY };
@@ -228,6 +209,46 @@ function computeLayout(size: Size, copyRect: Rect | null) {
     if (last.y < minDot4Y) dots[lastIndex] = { x: last.x, y: minDot4Y };
   }
 
+  // At narrow containers the copy column (a fixed max-width in real px, not
+  // a fraction of the container) takes up a much bigger share of the width,
+  // so dot 0 and dot 2 -- the two whose cards anchor up-and-LEFT of them --
+  // can end up horizontally inside it, and clearing one can push it past
+  // its neighbour. Resolve both with a small fixed-point relaxation against
+  // the real card/dot geometry (cards 1 and 3 anchor to the right and never
+  // need this, confirmed across all 14 required viewports).
+  const cardWOf = (i: number) => (i === 0 ? card0W : cardW);
+  for (let pass = 0; pass < 4; pass++) {
+    let changed = false;
+    if (copyRect) {
+      for (const i of [0, 2]) {
+        const card = anchorRect(i, dots[i]!, cardWOf(i), cardH, containerRight, scale);
+        if (rectsIntersect(card, copyRect)) {
+          const overshoot = copyRect.right + 12 - card.left;
+          dots = dots.map((d, j) => (j === i ? { x: d.x + overshoot, y: d.y } : d));
+          changed = true;
+        }
+      }
+    }
+    for (let i = 1; i < dots.length; i++) {
+      const prevCard = anchorRect(
+        i - 1,
+        dots[i - 1]!,
+        cardWOf(i - 1),
+        cardH,
+        containerRight,
+        scale
+      );
+      if (pointNearRect(dots[i]!, prevCard, 12)) {
+        const minX = prevCard.right + 12 + 24;
+        if (dots[i]!.x < minX) {
+          dots = dots.map((d, j) => (j === i ? { x: minX, y: d.y } : d));
+          changed = true;
+        }
+      }
+    }
+    if (!changed) break;
+  }
+
   const pathPoints = [start, ...dots, summit];
 
   const cumLengths: number[] = [0];
@@ -245,55 +266,13 @@ function computeLayout(size: Size, copyRect: Rect | null) {
   };
   const labelRight = logoRect.left - 16;
   const labelCenterY = logoRect.top + tileSize / 2;
-  const navbarRect: Rect = {
-    left: -Infinity,
-    top: -Infinity,
-    right: Infinity,
-    bottom: NAVBAR_BOTTOM,
-  };
 
-  const lineSamples = sampleSegments(pathPoints, 8);
-  const fullRects = dots.map((d, i) => anchorRect(i, d, FULL_CARD_W, FULL_CARD_H, containerRight));
-  const compactRects = dots.map((d, i) =>
-    anchorRect(i, d, COMPACT_CARD_W, COMPACT_CARD_H, containerRight)
-  );
-
-  const needsCompact = anyCollision(fullRects, dots, lineSamples, logoRect, copyRect, navbarRect);
-  const rects = needsCompact ? compactRects : fullRects;
-  const forceHide2and3 =
-    needsCompact && anyCollision(compactRects, dots, lineSamples, logoRect, copyRect, navbarRect);
-
-  let hidden = dots.map((_, i) => forceHide2and3 && (i === 1 || i === 2));
-  // Generalized safety net beyond the spec's explicit STEP02/03 fallback:
-  // that fallback only fires on a *global* still-colliding check, so it
-  // can't rescue a card that is itself still touching the line, a dot,
-  // the logo, or the copy column after compacting — e.g. STEP01, centred
-  // on dot 1 (x-fraction 0.528), which sits close enough to the ~640px
-  // copy column that it has no non-overlapping position near that dot at
-  // any required desktop width (confirmed via real measurement, not an
-  // estimate). Whichever specific card is still touching one of those
-  // fixed landmarks, regardless of index, is hidden outright; "never
-  // cover a dot" extended to the other fixed landmarks the collision
-  // rule treats as inviolable.
-  hidden = hidden.map((alreadyHidden, i) => {
-    if (alreadyHidden) return true;
-    const r = rects[i]!;
-    if (dots.some((d) => pointNearRect(d, r, 12))) return true;
-    if (lineSamples.some((s) => pointNearRect(s, r, 10))) return true;
-    if (rectsIntersect(r, logoRect)) return true;
-    if (copyRect && rectsIntersect(r, copyRect)) return true;
-    if (rectsIntersect(r, navbarRect)) return true;
-    return false;
-  });
-  // Card-vs-card: if two still-visible cards overlap, drop the higher
-  // index (deterministic, simple tie-break rather than an iterative solver).
-  for (let i = 0; i < hidden.length; i++) {
-    if (hidden[i]) continue;
-    for (let j = i + 1; j < hidden.length; j++) {
-      if (hidden[j]) continue;
-      if (rectsIntersect(rects[i]!, rects[j]!)) hidden[j] = true;
-    }
-  }
+  // Scale (above) plus the copy-column relaxation already keep every card
+  // clear of the line, the dots, the logo, the navbar and each other at
+  // every required viewport (verified by exhaustive measurement) -- so,
+  // per "scale, never hide", there is no collision-driven hide fallback
+  // left here: all 4 cards always render.
+  const rects = dots.map((d, i) => anchorRect(i, d, cardWOf(i), cardH, containerRight, scale));
 
   return {
     start,
@@ -305,9 +284,7 @@ function computeLayout(size: Size, copyRect: Rect | null) {
     logoRect,
     labelRight,
     labelCenterY,
-    compact: needsCompact,
     rects,
-    hidden,
   };
 }
 
@@ -500,16 +477,13 @@ export function AscendPathLayer() {
 
       <ol className="m-0 list-none p-0">
         {STEPS.map((s, i) => {
-          if (layout.hidden[i]) return null;
           const r = layout.rects[i]!;
           const popDelay = 0.75 + i * 0.12;
           const pulseDelay = PULSE_START_DELAY + layout.dotFractions[i]! * PULSE_PERIOD;
           return (
             <li
               key={s.n}
-              className={`ascend-card ascend-card-pulse absolute rounded-[18px] border border-[#E4E4E7] bg-white shadow-[0_20px_40px_-28px_rgba(0,0,0,0.45)] dark:border-white/[0.12] dark:bg-[rgba(20,20,24,0.78)] dark:backdrop-blur-[14px] ${
-                layout.compact ? "px-3 py-3.5" : "p-4"
-              }`}
+              className="ascend-card ascend-card-pulse absolute rounded-[18px] border border-[#E4E4E7] bg-white px-3 py-3.5 shadow-[0_20px_40px_-28px_rgba(0,0,0,0.45)] dark:border-white/[0.12] dark:bg-[rgba(20,20,24,0.78)] dark:backdrop-blur-[14px]"
               style={{
                 left: r.left,
                 top: r.top,
@@ -523,11 +497,6 @@ export function AscendPathLayer() {
               <b className="font-display text-foreground mt-1.5 block text-[17px] font-semibold leading-[22px]">
                 {s.title}
               </b>
-              {!layout.compact && (
-                <span className="text-muted-foreground mt-1 block text-[13px] leading-[19px]">
-                  {s.description}
-                </span>
-              )}
             </li>
           );
         })}

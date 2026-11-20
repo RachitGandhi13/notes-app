@@ -216,7 +216,7 @@ export function AscendHero({
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-5 py-16 sm:px-8 sm:py-20 lg:min-h-0 lg:flex-1 lg:gap-0 lg:px-8 lg:py-0 lg:pt-[96px]">
         <div
           data-ascend-copy
-          className="flex min-h-0 flex-1 flex-col justify-center gap-6 lg:max-w-[640px]"
+          className="flex min-h-0 flex-1 flex-col justify-center gap-6 lg:max-w-[min(640px,52vw)]"
         >
           <CopyColumnTop />
         </div>
