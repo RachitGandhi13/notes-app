@@ -36,7 +36,7 @@ function Avatar({ name, photoUrl }: { name: string; photoUrl: string | null }) {
     );
   }
   return (
-    <span className="bg-primary/15 text-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold">
+    <span className="bg-primary/15 text-primary-ink flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold">
       {initials(name)}
     </span>
   );
@@ -63,7 +63,11 @@ export function TestimonialCard({ testimonial }: { testimonial: TestimonialListI
         ))}
 
       {testimonial.rating && (
-        <div className="flex gap-0.5" aria-label={`${testimonial.rating} out of 5 stars`}>
+        <div
+          role="img"
+          className="flex gap-0.5"
+          aria-label={`${testimonial.rating} out of 5 stars`}
+        >
           {Array.from({ length: 5 }, (_, i) => (
             <Star
               key={i}
