@@ -66,7 +66,7 @@ export const PROGRAM_DELIVERABLES = [
   "Clear certification roadmap",
 ];
 
-export const DURATION_OPTIONS = ["1 Month", "2 Months", "3 Months", "6 Months"] as const;
+export const DURATION_OPTIONS = ["3 Months (12 weeks)", "4 Months (16 weeks)"] as const;
 
 export const YEAR_OF_STUDY_OPTIONS = [
   "1st Year",
