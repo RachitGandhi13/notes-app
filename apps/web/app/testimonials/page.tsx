@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getActiveTestimonials } from "@/lib/testimonials";
+import { getActiveTestimonials, getTestimonialsCdnHost } from "@/lib/testimonials";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { TestimonialGrid } from "@/components/testimonials/TestimonialGrid";
@@ -17,6 +17,7 @@ export const dynamic = "force-dynamic";
 
 export default async function TestimonialsPage() {
   const testimonials = await getActiveTestimonials();
+  const cdnHost = getTestimonialsCdnHost();
 
   return (
     <main className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
@@ -29,7 +30,7 @@ export default async function TestimonialsPage() {
         </h1>
       </div>
 
-      <TestimonialGrid testimonials={testimonials} />
+      <TestimonialGrid testimonials={testimonials} cdnHost={cdnHost} />
     </main>
   );
 }

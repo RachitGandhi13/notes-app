@@ -42,13 +42,20 @@ function Avatar({ name, photoUrl }: { name: string; photoUrl: string | null }) {
   );
 }
 
-export function TestimonialCard({ testimonial }: { testimonial: TestimonialListItem }) {
+export function TestimonialCard({
+  testimonial,
+  cdnHost,
+}: {
+  testimonial: TestimonialListItem;
+  cdnHost?: string;
+}) {
   return (
     <div className="bg-card border-border/60 flex flex-col gap-4 rounded-2xl border p-5">
       {testimonial.type === "VIDEO" && testimonial.bunnyVideoId ? (
         <TestimonialVideoPlayer
           videoId={testimonial.bunnyVideoId}
           bunnyLibraryId={testimonial.bunnyLibraryId}
+          cdnHost={cdnHost}
           studentName={testimonial.studentName}
         />
       ) : (

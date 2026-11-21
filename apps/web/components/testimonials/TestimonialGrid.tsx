@@ -11,7 +11,13 @@ const CHIPS: { value: Filter; label: string }[] = [
   { value: "text", label: "Text" },
 ];
 
-export function TestimonialGrid({ testimonials }: { testimonials: TestimonialListItem[] }) {
+export function TestimonialGrid({
+  testimonials,
+  cdnHost,
+}: {
+  testimonials: TestimonialListItem[];
+  cdnHost?: string;
+}) {
   const [filter, setFilter] = useState<Filter>("all");
 
   const filtered = useMemo(() => {
@@ -55,7 +61,7 @@ export function TestimonialGrid({ testimonials }: { testimonials: TestimonialLis
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((t) => (
-            <TestimonialCard key={t.id} testimonial={t} />
+            <TestimonialCard key={t.id} testimonial={t} cdnHost={cdnHost} />
           ))}
         </div>
       )}

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { getCourses, getUserPurchases } from "@/lib/actions";
 import { getActiveBundles } from "@/lib/track-actions";
 import { getActiveInternshipTracks } from "@/lib/internship-actions";
-import { getActiveTestimonials } from "@/lib/testimonials";
+import { getActiveTestimonials, getTestimonialsCdnHost } from "@/lib/testimonials";
 import { CourseCard } from "@/components/CourseCard";
 import { GalleryGrid } from "@/components/gallery/gallery-grid";
 import { Reveal } from "@/components/Reveal";
@@ -38,6 +38,7 @@ export default async function HomePage({ searchParams }: Props) {
     getActiveTestimonials(),
   ]);
   const featuredTestimonials = testimonials.slice(0, 6);
+  const testimonialsCdnHost = getTestimonialsCdnHost();
   const isAdmin = !!session?.user?.admin;
 
   // Collect purchased course IDs for the current user
@@ -145,7 +146,7 @@ export default async function HomePage({ searchParams }: Props) {
 
       {!query && featuredTestimonials.length > 0 && (
         <Reveal>
-          <StudentVoices testimonials={featuredTestimonials} />
+          <StudentVoices testimonials={featuredTestimonials} cdnHost={testimonialsCdnHost} />
         </Reveal>
       )}
 

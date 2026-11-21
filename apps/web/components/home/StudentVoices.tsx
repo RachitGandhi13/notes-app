@@ -8,7 +8,13 @@ import {
 
 // Hidden entirely when there's nothing published — no empty section, no
 // placeholder copy on the homepage.
-export function StudentVoices({ testimonials }: { testimonials: TestimonialListItem[] }) {
+export function StudentVoices({
+  testimonials,
+  cdnHost,
+}: {
+  testimonials: TestimonialListItem[];
+  cdnHost?: string;
+}) {
   if (testimonials.length === 0) return null;
 
   return (
@@ -22,7 +28,7 @@ export function StudentVoices({ testimonials }: { testimonials: TestimonialListI
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {testimonials.map((t) => (
-          <TestimonialCard key={t.id} testimonial={t} />
+          <TestimonialCard key={t.id} testimonial={t} cdnHost={cdnHost} />
         ))}
       </div>
 
