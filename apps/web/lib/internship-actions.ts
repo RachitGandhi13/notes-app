@@ -136,8 +136,8 @@ export async function setInternshipDuration(
   data: { startDate: Date | null; durationMonths: number | null }
 ) {
   await requireAdmin();
-  if (data.durationMonths !== null && ![1, 2, 6].includes(data.durationMonths)) {
-    throw new Error("Duration must be 1, 2, or 6 months.");
+  if (data.durationMonths !== null && ![1, 2, 3, 4, 6].includes(data.durationMonths)) {
+    throw new Error("Duration must be 1, 2, 3, 4, or 6 months.");
   }
   await prisma.internshipApplication.update({
     where: { id: applicationId },

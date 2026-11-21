@@ -28,7 +28,11 @@ interface Application {
 
 const PAGE_SIZE = 10;
 
-const DURATION_OPTIONS = [1, 2, 6];
+const DURATION_OPTIONS = [1, 2, 3, 4, 6];
+const DURATION_LABELS: Record<number, string> = {
+  3: "3 months (12 weeks)",
+  4: "4 months (16 weeks)",
+};
 
 function endDateOf(startDate: Date, durationMonths: number): Date {
   const d = new Date(startDate);
@@ -126,7 +130,7 @@ function DurationEditor({ app }: { app: Application }) {
       >
         {DURATION_OPTIONS.map((m) => (
           <option key={m} value={m}>
-            {m} {m === 1 ? "month" : "months"}
+            {DURATION_LABELS[m] ?? `${m} ${m === 1 ? "month" : "months"}`}
           </option>
         ))}
       </FormSelect>
