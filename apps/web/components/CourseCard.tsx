@@ -34,6 +34,7 @@ export function CourseCard({
     <div className="bg-card border-border group flex h-full flex-col overflow-hidden rounded-2xl border transition-transform duration-300 hover:-translate-y-1">
       <Link
         href={`/courses/${slug}`}
+        aria-label={title}
         className="bg-muted relative block aspect-video w-full shrink-0 overflow-hidden"
       >
         {imageUrl ? (
