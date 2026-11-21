@@ -32,11 +32,14 @@ function Word({ label }: { label: string }) {
 
 function Row() {
   return (
-    <div className="flex shrink-0 items-center gap-6 pr-6">
+    <div className="flex shrink-0 items-center gap-7 pr-7">
       {TOPICS.map((label, i) => (
-        <span key={i} className="font-display flex items-center gap-6 text-[32px] font-semibold">
+        <span
+          key={i}
+          className="font-display flex items-center gap-6 text-base font-semibold tracking-[-0.01em] sm:text-xl"
+        >
           <Word label={label} />
-          {<span className="text-[#0052CC] dark:text-[#00F0FF]">&rsaquo;</span>}
+          {<span className="text-base text-[#0052CC] dark:text-[#00F0FF]">&rsaquo;</span>}
         </span>
       ))}
     </div>
@@ -49,9 +52,9 @@ export function TechMarquee() {
   const mask =
     "linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent)";
   return (
-    <section aria-label="Topics you will learn" className="overflow-hidden pb-[52px] pt-[84px]">
+    <section aria-label="Topics you will learn" className="overflow-hidden py-8">
       <div
-        className="group mx-auto max-w-5xl overflow-hidden"
+        className="group mx-auto max-w-5xl overflow-hidden py-4"
         style={{ maskImage: mask, WebkitMaskImage: mask }}
       >
         {/* the list twice, second copy aria-hidden, so the loop is seamless at -50% */}
