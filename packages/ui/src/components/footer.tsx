@@ -64,7 +64,7 @@ export function Footer({
             </div>
 
             {linkColumns.map((col) => (
-              <div key={col.title} className="sm:col-span-3">
+              <div key={col.title} className="sm:col-span-2">
                 <p className="text-sm font-semibold">{col.title}</p>
                 <ul className="mt-3 space-y-2">
                   {col.links.map((link) => (
