@@ -150,7 +150,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </span>
               }
               wordmarkLogo={
-                <ThemedLogo layout="horizontal" height={88} title="" className="h-auto w-full" />
+                <ThemedLogo
+                  layout="horizontal"
+                  height={56}
+                  title=""
+                  className="h-auto w-full max-w-[240px]"
+                />
               }
               description="Learn AWS, DevOps, and Cloud through hands-on, project-based courses taught by our industry experts."
               linkColumns={[

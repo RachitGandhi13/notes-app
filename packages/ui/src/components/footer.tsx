@@ -64,7 +64,7 @@ export function Footer({
             </div>
 
             {linkColumns.map((col) => (
-              <div key={col.title} className="sm:col-span-3">
+              <div key={col.title} className="sm:col-span-2">
                 <p className="text-sm font-semibold">{col.title}</p>
                 <ul className="mt-3 space-y-2">
                   {col.links.map((link) => (
@@ -108,13 +108,13 @@ export function Footer({
           </div>
         </div>
 
-        <div className="mt-10 w-full">
+        <div className="mt-6 w-full">
           {wordmarkLogo ?? (
             <span className="text-primary text-2xl font-extrabold tracking-tight">{wordmark}</span>
           )}
         </div>
 
-        <div className="border-border mt-8 flex flex-col items-center justify-between gap-3 border-t pt-6 sm:flex-row dark:border-white/[0.08]">
+        <div className="border-border mt-6 flex flex-col items-center justify-between gap-3 border-t pt-4 sm:flex-row dark:border-white/[0.08]">
           <p className="text-muted-foreground text-small">
             © {year} {brand}. All rights reserved.
           </p>
